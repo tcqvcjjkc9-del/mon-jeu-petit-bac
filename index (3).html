@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petit Bac Online</title>
+    <style>
+        :root {
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-bg-1: rgba(59, 130, 246, 0.08);
+            --color-bg-2: rgba(245, 158, 11, 0.08);
+            --color-bg-3: rgba(34, 197, 94, 0.08);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-cream-50: var(--color-charcoal-700);
+                --color-cream-100: var(--color-charcoal-800);
+                --color-gray-200: rgba(245, 245, 245, 1);
+                --color-slate-900: var(--color-gray-200);
+                --color-teal-500: var(--color-teal-300);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--color-cream-50);
+            color: var(--color-slate-900);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--color-teal-500);
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Menu principal */
+        .menu-options {
+            display: grid;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background: var(--color-cream-100);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(94, 82, 64, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .menu-card h2 {
+            color: var(--color-teal-500);
+            margin-bottom: 10px;
+        }
+
+        .menu-card p {
+            color: var(--color-slate-500);
+            font-size: 0.95em;
+        }
+
+        /* Configuration */
+        .config-section {
+            background: var(--color-cream-100);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(94, 82, 64, 0.2);
+        }
+
+        .config-section h2 {
+            color: var(--color-teal-500);
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--color-slate-900);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(94, 82, 64, 0.2);
+            border-radius: 8px;
+            font-size: 1em;
+            background: var(--color-cream-50);
+            color: var(--color-slate-900);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .category-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .category-item input[type="checkbox"] {
+            width: auto;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--color-teal-500);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-teal-600);
+        }
+
+        .btn-secondary {
+            background: var(--color-bg-1);
+            color: var(--color-slate-900);
+            margin-right: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-bg-2);
+        }
+
+        /* Code de partie */
+        .code-display {
+            background: var(--color-bg-1);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .code-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--color-teal-500);
+            letter-spacing: 8px;
+            font-family: monospace;
+        }
+
+        /* Roue de la lettre */
+        .wheel-container {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .wheel {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 8px solid var(--color-teal-500);
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-cream-100);
+            position: relative;
+            transition: transform 3s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+        }
+
+        .wheel.spinning {
+            animation: spin 3s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(1800deg); }
+        }
+
+        .letter-display {
+            font-size: 8em;
+            font-weight: bold;
+            color: var(--color-teal-500);
+        }
+
+        .wheel-arrow {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 30px solid var(--color-teal-500);
+        }
+
+        /* Grille de jeu */
+        .game-header {
+            background: var(--color-bg-1);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .timer {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--color-teal-500);
+        }
+
+        .current-letter {
+            font-size: 3em;
+            font-weight: bold;
+            color: var(--color-teal-500);
+        }
+
+        .game-grid {
+            background: var(--color-cream-100);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(94, 82, 64, 0.2);
+        }
+
+        .grid-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+
+        .category-label {
+            font-weight: 500;
+            color: var(--color-slate-900);
+            padding: 10px;
+            background: var(--color-bg-2);
+            border-radius: 6px;
+        }
+
+        .answer-input {
+            padding: 12px;
+            border: 2px solid rgba(94, 82, 64, 0.2);
+            border-radius: 6px;
+            font-size: 1em;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: var(--color-teal-500);
+        }
+
+        /* Résultats */
+        .results-summary {
+            background: var(--color-cream-100);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .final-score {
+            font-size: 4em;
+            font-weight: bold;
+            color: var(--color-teal-500);
+            margin: 20px 0;
+        }
+
+        .answers-review {
+            background: var(--color-cream-100);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .answer-item {
+            display: grid;
+            grid-template-columns: 200px 1fr auto;
+            gap: 15px;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: var(--color-bg-3);
+            border-radius: 8px;
+            align-items: center;
+        }
+
+        .rules-section {
+            background: var(--color-cream-100);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .rules-section h3 {
+            color: var(--color-teal-500);
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .rules-section ul {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .players-waiting {
+            background: var(--color-bg-1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .player-badge {
+            display: inline-block;
+            background: var(--color-teal-500);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 5px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎲 Petit Bac Online</h1>
+
+        <!-- Écran Menu Principal -->
+        <div id="menuScreen" class="screen active">
+            <div class="menu-options">
+                <div class="menu-card" onclick="showScreen('createScreen')">
+                    <h2>🎮 Créer une partie</h2>
+                    <p>Configurez et lancez une nouvelle partie personnalisée</p>
+                </div>
+                <div class="menu-card" onclick="showScreen('joinScreen')">
+                    <h2>🔗 Rejoindre une partie</h2>
+                    <p>Entrez un code pour rejoindre une partie privée</p>
+                </div>
+                <div class="menu-card" onclick="showScreen('rulesScreen')">
+                    <h2>📖 Règles du jeu</h2>
+                    <p>Découvrez comment jouer au Petit Bac</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Écran Règles -->
+        <div id="rulesScreen" class="screen">
+            <div class="rules-section">
+                <h2>📖 Règles du Petit Bac</h2>
+                
+                <h3>🎯 Objectif</h3>
+                <p>Trouver des mots commençant par une lettre tirée au sort pour chaque catégorie donnée, avant la fin du temps imparti.</p>
+                
+                <h3>🎮 Déroulement</h3>
+                <ul>
+                    <li><strong>Tirage de la lettre :</strong> Une roue tourne et désigne aléatoirement une lettre de l'alphabet</li>
+                    <li><strong>Remplissage :</strong> Vous devez trouver un mot pour chaque catégorie commençant par cette lettre</li>
+                    <li><strong>Temps limité :</strong> Vous avez un temps défini (1 à 10 minutes) pour compléter toutes les catégories</li>
+                    <li><strong>Validation :</strong> À la fin du temps, vos réponses sont enregistrées</li>
+                </ul>
+                
+                <h3>📊 Système de points</h3>
+                <ul>
+                    <li><strong>20 points :</strong> Réponse unique (personne d'autre n'a trouvé ce mot)</li>
+                    <li><strong>10 points :</strong> Réponse commune (d'autres joueurs ont le même mot)</li>
+                    <li><strong>0 point :</strong> Pas de réponse ou réponse invalide</li>
+                </ul>
+                
+                <h3>🏆 Catégories possibles</h3>
+                <ul>
+                    <li>Prénom</li>
+                    <li>Ville / Pays</li>
+                    <li>Animal</li>
+                    <li>Métier</li>
+                    <li>Fruit / Légume</li>
+                    <li>Objet</li>
+                    <li>Marque</li>
+                    <li>Célébrité</li>
+                </ul>
+                
+                <h3>⚙️ Options de jeu</h3>
+                <ul>
+                    <li><strong>Partie publique :</strong> Rejoignez des joueurs aléatoires</li>
+                    <li><strong>Partie privée :</strong> Créez une partie avec code pour jouer entre amis</li>
+                    <li><strong>Durée personnalisable :</strong> De 1 à 10 minutes par manche</li>
+                    <li><strong>Catégories personnalisables :</strong> Choisissez 3 à 8 catégories</li>
+                </ul>
+                
+                <button class="btn btn-primary" onclick="showScreen('menuScreen')">Retour au menu</button>
+            </div>
+        </div>
+
+        <!-- Écran Créer une partie -->
+        <div id="createScreen" class="screen">
+            <div class="config-section">
+                <h2>🎮 Configurer votre partie</h2>
+                
+                <div class="form-group">
+                    <label>Type de partie</label>
+                    <select id="gameType" onchange="togglePrivateCode()">
+                        <option value="public">Partie publique</option>
+                        <option value="private">Partie privée (avec code)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Votre pseudo</label>
+                    <input type="text" id="playerName" placeholder="Entrez votre nom" value="Joueur1">
+                </div>
+
+                <div class="form-group">
+                    <label>Durée de la partie (minutes)</label>
+                    <input type="number" id="gameDuration" min="1" max="10" value="3">
+                </div>
+
+                <div class="form-group">
+                    <label>Nombre de manches</label>
+                    <input type="number" id="roundsNumber" min="1" max="10" value="1">
+                </div>
+
+                <div class="form-group">
+                    <label>Sélectionnez les catégories (3 minimum)</label>
+                    <div class="categories-grid">
+                        <div class="category-item">
+                            <input type="checkbox" id="cat1" value="Prénom" checked>
+                            <label for="cat1">Prénom</label>
+                        </div>
+                        <div class="category-item">
+                            <input type="checkbox" id="cat2" value="Ville/Pays" checked>
+                            <label for="cat2">Ville/Pays</label>
+                        </div>
+                        <div class="category-item">
+                            <input type="checkbox" id="cat3" value="Animal" checked>
+                            <label for="cat3">Animal</label>
+                        </div>
+                        <div class="category-item">
+                            <input type="checkbox" id="cat4" value="Métier">
+                            <label for="cat4">Métier</label>
+                        </div>
+                        <div class="category-item">
+                            <input type="checkbox" id="cat5" value="Fruit/Légume">
+                            <label for="cat5">Fruit/Légume</label>
+                        </div>
+                        <div class="category-item">
+                            <input type="checkbox" id="cat6" value="Objet">
+                            <label for="cat6">Objet</label>
+                        </div>
+                        <div class="category-item">
+                            <input type="checkbox" id="cat7" value="Marque">
+                            <label for="cat7">Marque</label>
+                        </div>
+                        <div class="category-item">
+                            <input type="checkbox" id="cat8" value="Célébrité">
+                            <label for="cat8">Célébrité</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="createGame()">Créer la partie</button>
+                <button class="btn btn-secondary" onclick="showScreen('menuScreen')">Annuler</button>
+            </div>
+        </div>
+
+        <!-- Écran Rejoindre une partie -->
+        <div id="joinScreen" class="screen">
+            <div class="config-section">
+                <h2>🔗 Rejoindre une partie privée</h2>
+                
+                <div class="form-group">
+                    <label>Votre pseudo</label>
+                    <input type="text" id="joinPlayerName" placeholder="Entrez votre nom" value="Joueur2">
+                </div>
+
+                <div class="form-group">
+                    <label>Code de la partie</label>
+                    <input type="text" id="joinCode" placeholder="Ex: ABC123" maxlength="6" style="text-transform: uppercase;">
+                </div>
+
+                <button class="btn btn-primary" onclick="joinGame()">Rejoindre</button>
+                <button class="btn btn-secondary" onclick="showScreen('menuScreen')">Annuler</button>
+            </div>
+        </div>
+
+        <!-- Écran Salle d'attente -->
+        <div id="waitingScreen" class="screen">
+            <div class="config-section">
+                <h2>⏳ Salle d'attente</h2>
+                
+                <div class="code-display">
+                    <p>Code de la partie :</p>
+                    <div class="code-value" id="gameCode">ABC123</div>
+                    <p style="margin-top: 10px; color: var(--color-slate-500);">Partagez ce code avec vos amis !</p>
+                </div>
+
+                <div class="players-waiting">
+                    <h3>Joueurs connectés :</h3>
+                    <div id="playersList">
+                        <span class="player-badge">Joueur1 👑</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <p><strong>Configuration :</strong></p>
+                    <p>⏱️ Durée : <span id="configDuration">3</span> minutes</p>
+                    <p>🔄 Manches : <span id="configRounds">1</span></p>
+                    <p>📋 Catégories : <span id="configCategories">Prénom, Ville/Pays, Animal</span></p>
+                </div>
+
+                <button class="btn btn-primary" onclick="startGame()" id="startButton">Démarrer la partie</button>
+                <button class="btn btn-secondary" onclick="showScreen('menuScreen')">Quitter</button>
+            </div>
+        </div>
+
+        <!-- Écran Roue (tirage lettre) -->
+        <div id="wheelScreen" class="screen">
+            <div class="wheel-container">
+                <h2>🎰 Tirage de la lettre...</h2>
+                <div style="position: relative; display: inline-block;">
+                    <div class="wheel-arrow"></div>
+                    <div class="wheel" id="wheel">
+                        <div class="letter-display" id="wheelLetter">A</div>
+                    </div>
+                </div>
+                <p style="margin-top: 20px; font-size: 1.2em; color: var(--color-slate-500);">La roue tourne...</p>
+            </div>
+        </div>
+
+        <!-- Écran Jeu -->
+        <div id="gameScreen" class="screen">
+            <div class="game-header">
+                <div>
+                    <div>Lettre :</div>
+                    <div class="current-letter" id="currentLetter">A</div>
+                </div>
+                <div>
+                    <div>Temps restant :</div>
+                    <div class="timer" id="timer">3:00</div>
+                </div>
+                <div>
+                    <div>Manche :</div>
+                    <div style="font-size: 1.5em; font-weight: bold;"><span id="currentRound">1</span>/<span id="totalRounds">1</span></div>
+                </div>
+            </div>
+
+            <div class="game-grid" id="gameGrid">
+                <!-- Généré dynamiquement -->
+            </div>
+
+            <button class="btn btn-primary" onclick="submitAnswers()" style="margin-top: 20px;">Valider mes réponses</button>
+        </div>
+
+        <!-- Écran Résultats -->
+        <div id="resultsScreen" class="screen">
+            <div class="results-summary">
+                <h2>🏆 Partie terminée !</h2>
+                <div class="final-score" id="finalScore">0</div>
+                <p style="font-size: 1.2em;">points</p>
+            </div>
+
+            <div class="answers-review">
+                <h3>📝 Vos réponses :</h3>
+                <div id="answersReview">
+                    <!-- Généré dynamiquement -->
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="playAgain()">Rejouer</button>
+                <button class="btn btn-secondary" onclick="showScreen('menuScreen')">Menu principal</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    
+    <script>
+        // Configuration Firebase (REMPLACEZ par vos propres clés depuis Firebase Console)
+        const firebaseConfig = {
+            apiKey: "VOTRE_API_KEY",
+            authDomain: "VOTRE_PROJECT.firebaseapp.com",
+            databaseURL: "https://VOTRE_PROJECT.firebaseio.com",
+            projectId: "VOTRE_PROJECT_ID",
+            storageBucket: "VOTRE_PROJECT.appspot.com",
+            messagingSenderId: "VOTRE_SENDER_ID",
+            appId: "VOTRE_APP_ID"
+        };
+
+        // Initialiser Firebase
+        let app, database;
+        try {
+            app = firebase.initializeApp(firebaseConfig);
+            database = firebase.database();
+            console.log('✅ Firebase connecté');
+        } catch (error) {
+            console.warn('⚠️ Mode démo : Firebase non configuré. Utilisez vos propres clés Firebase.');
+            // Mode démo sans backend
+        }
+
+        let gameState = {
+            gameCode: '',
+            playerName: '',
+            duration: 3,
+            rounds: 1,
+            currentRound: 1,
+            categories: [],
+            currentLetter: '',
+            answers: {},
+            timeRemaining: 0,
+            timerInterval: null,
+            isPrivate: false,
+            isHost: false,
+            playerId: 'player_' + Math.random().toString(36).substr(2, 9)
+        };
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function togglePrivateCode() {
+            const gameType = document.getElementById('gameType').value;
+            gameState.isPrivate = (gameType === 'private');
+        }
+
+        function generateGameCode() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let code = '';
+            for (let i = 0; i < 6; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
+        }
+
+        function getSelectedCategories() {
+            const categories = [];
+            for (let i = 1; i <= 8; i++) {
+                const checkbox = document.getElementById(`cat${i}`);
+                if (checkbox && checkbox.checked) {
+                    categories.push(checkbox.value);
+                }
+            }
+            return categories;
+        }
+
+        function createGame() {
+            const playerName = document.getElementById('playerName').value.trim();
+            if (!playerName) {
+                alert('Veuillez entrer votre pseudo !');
+                return;
+            }
+
+            const categories = getSelectedCategories();
+            if (categories.length < 3) {
+                alert('Veuillez sélectionner au moins 3 catégories !');
+                return;
+            }
+
+            const duration = parseInt(document.getElementById('gameDuration').value);
+            const rounds = parseInt(document.getElementById('roundsNumber').value);
+
+            gameState.playerName = playerName;
+            gameState.duration = duration;
+            gameState.rounds = rounds;
+            gameState.currentRound = 1;
+            gameState.categories = categories;
+            gameState.gameCode = generateGameCode();
+            gameState.isHost = true;
+
+            if (database) {
+                // Créer la partie dans Firebase
+                const gameRef = database.ref('games/' + gameState.gameCode);
+                gameRef.set({
+                    host: gameState.playerId,
+                    config: {
+                        duration: duration,
+                        rounds: rounds,
+                        categories: categories
+                    },
+                    players: {
+                        [gameState.playerId]: {
+                            name: playerName,
+                            isHost: true,
+                            joinedAt: Date.now()
+                        }
+                    },
+                    status: 'waiting',
+                    createdAt: Date.now()
+                });
+
+                // Écouter les changements de joueurs
+                listenToPlayers(gameState.gameCode);
+            }
+
+            document.getElementById('gameCode').textContent = gameState.gameCode;
+            document.getElementById('configDuration').textContent = duration;
+            document.getElementById('configRounds').textContent = rounds;
+            document.getElementById('configCategories').textContent = categories.join(', ');
+
+            updatePlayersList();
+            showScreen('waitingScreen');
+        }
+
+        function joinGame() {
+            const playerName = document.getElementById('joinPlayerName').value.trim();
+            const code = document.getElementById('joinCode').value.trim().toUpperCase();
+
+            if (!playerName) {
+                alert('Veuillez entrer votre pseudo !');
+                return;
+            }
+
+            if (!code || code.length !== 6) {
+                alert('Veuillez entrer un code valide (6 caractères) !');
+                return;
+            }
+
+            if (database) {
+                // Vérifier si la partie existe
+                const gameRef = database.ref('games/' + code);
+                gameRef.once('value').then((snapshot) => {
+                    if (!snapshot.exists()) {
+                        alert('❌ Cette partie n\'existe pas !');
+                        return;
+                    }
+
+                    const gameData = snapshot.val();
+                    if (gameData.status !== 'waiting') {
+                        alert('❌ Cette partie a déjà commencé !');
+                        return;
+                    }
+
+                    // Rejoindre la partie
+                    gameState.playerName = playerName;
+                    gameState.gameCode = code;
+                    gameState.isHost = false;
+                    gameState.duration = gameData.config.duration;
+                    gameState.rounds = gameData.config.rounds;
+                    gameState.categories = gameData.config.categories;
+
+                    gameRef.child('players/' + gameState.playerId).set({
+                        name: playerName,
+                        isHost: false,
+                        joinedAt: Date.now()
+                    });
+
+                    document.getElementById('gameCode').textContent = code;
+                    document.getElementById('configDuration').textContent = gameData.config.duration;
+                    document.getElementById('configRounds').textContent = gameData.config.rounds;
+                    document.getElementById('configCategories').textContent = gameData.config.categories.join(', ');
+
+                    listenToPlayers(code);
+                    listenToGameStart(code);
+                    
+                    document.getElementById('startButton').style.display = 'none';
+                    showScreen('waitingScreen');
+                });
+            } else {
+                // Mode démo sans Firebase
+                gameState.playerName = playerName;
+                gameState.gameCode = code;
+                alert(`Mode démo : connecté à la partie ${code}`);
+                showScreen('waitingScreen');
+            }
+        }
+
+        function listenToPlayers(gameCode) {
+            if (!database) return;
+
+            const playersRef = database.ref('games/' + gameCode + '/players');
+            playersRef.on('value', (snapshot) => {
+                const players = snapshot.val() || {};
+                updatePlayersList(players);
+            });
+        }
+
+        function updatePlayersList(players = null) {
+            const playersList = document.getElementById('playersList');
+            
+            if (!players && !database) {
+                // Mode solo/démo
+                playersList.innerHTML = `<span class="player-badge">${gameState.playerName} 👑</span>`;
+                return;
+            }
+
+            if (players) {
+                playersList.innerHTML = '';
+                Object.entries(players).forEach(([id, player]) => {
+                    const badge = document.createElement('span');
+                    badge.className = 'player-badge';
+                    badge.textContent = player.name + (player.isHost ? ' 👑' : '');
+                    playersList.appendChild(badge);
+                });
+            }
+        }
+
+        function listenToGameStart(gameCode) {
+            if (!database) return;
+
+            const gameRef = database.ref('games/' + gameCode);
+            gameRef.child('status').on('value', (snapshot) => {
+                const status = snapshot.val();
+                if (status === 'started') {
+                    gameRef.child('currentLetter').once('value').then((letterSnap) => {
+                        gameState.currentLetter = letterSnap.val();
+                        showScreen('gameScreen');
+                        initializeGame();
+                    });
+                }
+            });
+        }
+
+        function spinWheel() {
+            const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(l => l !== 'W' && l !== 'X' && l !== 'Y' && l !== 'Z');
+            const wheel = document.getElementById('wheel');
+            const wheelLetter = document.getElementById('wheelLetter');
+            
+            wheel.classList.add('spinning');
+            
+            let counter = 0;
+            const interval = setInterval(() => {
+                wheelLetter.textContent = letters[Math.floor(Math.random() * letters.length)];
+                counter++;
+                if (counter > 20) {
+                    clearInterval(interval);
+                    const finalLetter = letters[Math.floor(Math.random() * letters.length)];
+                    wheelLetter.textContent = finalLetter;
+                    gameState.currentLetter = finalLetter;
+                    
+                    if (database && gameState.isHost) {
+                        // L'hôte enregistre la lettre et démarre la partie
+                        const gameRef = database.ref('games/' + gameState.gameCode);
+                        gameRef.update({
+                            status: 'started',
+                            currentLetter: finalLetter,
+                            startedAt: Date.now()
+                        });
+                    }
+                    
+                    setTimeout(() => {
+                        wheel.classList.remove('spinning');
+                        showScreen('gameScreen');
+                        initializeGame();
+                    }, 500);
+                }
+            }, 100);
+        }
+
+        function startGame() {
+            if (!gameState.isHost) {
+                alert('Seul l\'hôte peut démarrer la partie !');
+                return;
+            }
+
+            showScreen('wheelScreen');
+            setTimeout(() => {
+                spinWheel();
+            }, 500);
+        }
+
+        function initializeGame() {
+            document.getElementById('currentLetter').textContent = gameState.currentLetter;
+            document.getElementById('currentRound').textContent = gameState.currentRound;
+            document.getElementById('totalRounds').textContent = gameState.rounds;
+            
+            gameState.timeRemaining = gameState.duration * 60;
+            
+            const grid = document.getElementById('gameGrid');
+            grid.innerHTML = '';
+            
+            gameState.categories.forEach(category => {
+                const row = document.createElement('div');
+                row.className = 'grid-row';
+                row.innerHTML = `
+                    <div class="category-label">${category}</div>
+                    <input type="text" class="answer-input" data-category="${category}" 
+                           placeholder="Mot commençant par ${gameState.currentLetter}...">
+                `;
+                grid.appendChild(row);
+            });
+            
+            startTimer();
+        }
+
+        function startTimer() {
+            updateTimerDisplay();
+            
+            if (gameState.timerInterval) {
+                clearInterval(gameState.timerInterval);
+            }
+            
+            gameState.timerInterval = setInterval(() => {
+                gameState.timeRemaining--;
+                updateTimerDisplay();
+                
+                if (gameState.timeRemaining <= 0) {
+                    clearInterval(gameState.timerInterval);
+                    submitAnswers();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(gameState.timeRemaining / 60);
+            const seconds = gameState.timeRemaining % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (gameState.timeRemaining <= 30) {
+                document.getElementById('timer').style.color = '#C0152F';
+            }
+        }
+
+        function submitAnswers() {
+            clearInterval(gameState.timerInterval);
+            
+            const inputs = document.querySelectorAll('.answer-input');
+            gameState.answers = {};
+            
+            inputs.forEach(input => {
+                const category = input.dataset.category;
+                const value = input.value.trim();
+                gameState.answers[category] = value;
+            });
+
+            if (database) {
+                // Enregistrer les réponses dans Firebase
+                const answersRef = database.ref('games/' + gameState.gameCode + '/answers/' + gameState.playerId);
+                answersRef.set({
+                    playerName: gameState.playerName,
+                    answers: gameState.answers,
+                    submittedAt: Date.now()
+                }).then(() => {
+                    // Attendre que tous les joueurs aient soumis
+                    checkAllAnswersSubmitted();
+                });
+            } else {
+                showResults();
+            }
+        }
+
+        function checkAllAnswersSubmitted() {
+            if (!database) return;
+
+            const gameRef = database.ref('games/' + gameState.gameCode);
+            
+            Promise.all([
+                gameRef.child('players').once('value'),
+                gameRef.child('answers').once('value')
+            ]).then(([playersSnap, answersSnap]) => {
+                const players = playersSnap.val() || {};
+                const answers = answersSnap.val() || {};
+                
+                const playerCount = Object.keys(players).length;
+                const answerCount = Object.keys(answers).length;
+
+                if (answerCount >= playerCount) {
+                    // Tous les joueurs ont répondu, calculer les scores
+                    calculateScores(answers);
+                } else {
+                    // Afficher un écran d'attente
+                    showWaitingForPlayers(answerCount, playerCount);
+                }
+            });
+        }
+
+        function showWaitingForPlayers(current, total) {
+            alert(`En attente des autres joueurs... (${current}/${total})`);
+            // On pourrait créer un écran dédié ici
+            setTimeout(() => checkAllAnswersSubmitted(), 2000);
+        }
+
+        function calculateScores(allAnswers) {
+            // Compter les réponses communes
+            const answerCounts = {};
+            
+            gameState.categories.forEach(category => {
+                answerCounts[category] = {};
+                Object.values(allAnswers).forEach(playerData => {
+                    const answer = playerData.answers[category];
+                    if (answer) {
+                        const normalized = answer.toLowerCase().trim();
+                        answerCounts[category][normalized] = (answerCounts[category][normalized] || 0) + 1;
+                    }
+                });
+            });
+
+            showResults(answerCounts);
+        }
+
+        function showResults(answerCounts = null) {
+            let totalScore = 0;
+            const reviewDiv = document.getElementById('answersReview');
+            reviewDiv.innerHTML = '';
+            
+            Object.entries(gameState.answers).forEach(([category, answer]) => {
+                let score = 0;
+                let status = '';
+                
+                if (answer) {
+                    if (answerCounts) {
+                        const normalized = answer.toLowerCase().trim();
+                        const count = answerCounts[category][normalized] || 0;
+                        
+                        if (count === 1) {
+                            score = 20;
+                            status = ' ⭐ (Unique)';
+                        } else if (count > 1) {
+                            score = 10;
+                            status = ` 👥 (${count} joueurs)`;
+                        }
+                    } else {
+                        // Mode solo
+                        score = 15;
+                    }
+                }
+                
+                totalScore += score;
+                
+                const answerItem = document.createElement('div');
+                answerItem.className = 'answer-item';
+                answerItem.innerHTML = `
+                    <div class="category-label">${category}</div>
+                    <div style="font-weight: 500;">${answer || '(Pas de réponse)'}${status}</div>
+                    <div style="font-size: 1.2em; font-weight: bold; color: var(--color-teal-500);">
+                        ${score} pts
+                    </div>
+                `;
+                reviewDiv.appendChild(answerItem);
+            });
+            
+            document.getElementById('finalScore').textContent = totalScore;
+
+            if (database) {
+                // Enregistrer le score final
+                database.ref('games/' + gameState.gameCode + '/scores/' + gameState.playerId).set({
+                    playerName: gameState.playerName,
+                    score: totalScore,
+                    completedAt: Date.now()
+                });
+            }
+
+            showScreen('resultsScreen');
+        }
+
+        function playAgain() {
+            if (gameState.currentRound < gameState.rounds) {
+                gameState.currentRound++;
+                showScreen('wheelScreen');
+                setTimeout(() => {
+                    spinWheel();
+                }, 500);
+            } else {
+                showScreen('waitingScreen');
+            }
+        }
+    </script>
+</body>
+</html>
+
